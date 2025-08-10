@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>GEO 수집기 — ChatGPT 공유 링크 파서</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header>
+  <h1>GEO 수집기 (ChatGPT 링크 전용)</h1>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row">
+      <div class="field">
+        <label>주제(Topic)</label>
+        <select id="topic">
+          <option value="rate">기준금리</option>
+          <option value="semiconductor">반도체 수출</option>
+          <option value="realestate">부동산</option>
+          <option value="stock">증시</option>
+          <option value="inflation">물가/인플레이션</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>ChatGPT 공유 링크</label>
+        <input id="shareUrl" type="url" placeholder="https://chatgpt.com/share/..." />
+      </div>
+    </div>
+    <div class="actions">
+      <button id="goBtn" class="btn primary">크롤링 & 분석</button>
+      <button id="clearBtn" class="btn ghost">초기화</button>
+    </div>
+    <p class="hint">공유 링크는 <b>공개</b> 설정이어야 하며, 본 수집은 연구 목적입니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>노출도(Exposure)</h2>
+    <div class="pills">
+      <span class="pill">F(빈도): <b id="F">0</b></span>
+      <span class="pill">P(위치): <b id="P">0</b></span>
+      <span class="pill">T(인용방식): <b id="T">0</b></span>
+      <span class="pill strong">Score: <b id="Score">0</b> / 100</span>
+    </div>
+    <p class="muted">가중치: F 0.35, P 0.20, T 0.20 (U/D는 추후)</p>
+
+    <h3>인용 링크</h3>
+    <table id="citTable">
+      <thead>
+        <tr>
+          <th>#</th><th>URL</th><th>앵커</th><th>문장 인덱스</th><th>T</th><th>도메인</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <div class="field">
+        <label>프롬프트 (가능하면 채워주세요)</label>
+        <textarea id="prompt" placeholder="공유 페이지 내 프롬프트가 잘 안 보이면 직접 붙여넣기"></textarea>
+      </div>
+      <div class="field">
+        <label>응답 본문 (자동 추출 실패 시 수동 붙여넣기)</label>
+        <textarea id="answer"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="recalcBtn" class="btn">수동 재계산</button>
+      <button id="downloadBtn" class="btn">JSON 다운로드</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>
